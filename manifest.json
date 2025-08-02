@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ScrollLock",
+  "version": "1.0",
+  "description": "A Chrome extension to stop doomscrolling by locking apps after a set time limit with reflection prompts.",
+  "permissions": ["storage", "tabs", "alarms", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.tiktok.com/*", "*://*.instagram.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
+}
